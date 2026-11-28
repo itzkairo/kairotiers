@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
-import { LogoMark } from "../../components/CodeIcons";
+// logo served from /logo.png
 
 export default function AdminLogin() {
   const router = useRouter();
@@ -55,7 +55,11 @@ export default function AdminLogin() {
     <main className="flex min-h-screen items-center justify-center bg-background px-4 py-10 text-white">
       <div className="w-full max-w-[380px]">
         <div className="mb-7 flex items-center justify-center gap-2.5">
-          <LogoMark className="h-8 w-8" />
+          <img
+            src="/logo.png"
+            alt="KairoTiers logo"
+            className="h-8 w-8 object-contain"
+          />
 
           <span className="text-[18px] font-semibold tracking-[-0.03em] text-white">
             Kairo<span className="text-[#E05252]">Tiers</span>

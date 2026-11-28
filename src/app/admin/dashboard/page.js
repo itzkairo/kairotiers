@@ -7,7 +7,7 @@ import {
   addHallPlayer,
   deleteHallPlayer,
 } from "../../../lib/hallOfFameService";
-import { LogoMark, PlusIcon, TrashIcon } from "../../components/CodeIcons";
+import { PlusIcon, TrashIcon } from "../../components/CodeIcons";
 
 export default function AdminPanel() {
   const [players, setPlayers] = useState([]);
@@ -84,7 +84,11 @@ export default function AdminPanel() {
         <div className="flex flex-col gap-5 border-b border-line-soft pb-7 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <div className="flex items-center gap-2.5">
-              <LogoMark className="h-6 w-6" />
+              <img
+                src="/logo.png"
+                alt="KairoTiers logo"
+                className="h-6 w-6 object-contain"
+              />
 
               <span className="text-[13px] font-semibold text-[#8B8B94]">
                 KairoTiers Admin

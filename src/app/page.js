@@ -15,7 +15,6 @@ import {
   ArrowRightIcon,
   ArrowUpRightIcon,
   ChevronRightIcon,
-  LogoMark,
 } from "./components/CodeIcons";
 import { getPlayers } from "../lib/playerService";
 
@@ -139,7 +138,7 @@ export default function Home() {
                     <img
                       key={`${player.ign}-${index}`}
                       src={`https://mc-heads.net/avatar/${player.ign}/48`}
-                      alt=""
+                      alt={`${player.ign} avatar`}
                       className="h-8 w-8 rounded-[6px] border-2 border-[#050505] bg-surface object-cover"
                       onError={(event) => {
                         event.currentTarget.src =
@@ -318,7 +317,7 @@ export default function Home() {
                     <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[9px] bg-[#151111] transition-colors duration-200 group-hover:bg-[#1A1212]">
                       <img
                         src={mode.icon}
-                        alt=""
+                        alt={`${mode.name} gamemode`}
                         className="h-[24px] w-[24px] object-contain"
                       />
                     </span>
@@ -398,7 +397,11 @@ export default function Home() {
                 aria-label="KairoTiers home"
                 className="inline-flex items-center gap-2.5"
               >
-                <LogoMark className="h-6 w-6" />
+                <img
+                  src="/logo.png"
+                  alt="KairoTiers logo"
+                  className="h-6 w-6 object-contain"
+                />
                 <span className="text-[16px] font-semibold tracking-[-0.03em] text-white">
                   Kairo<span className="text-[#E05252]">Tiers</span>
                 </span>

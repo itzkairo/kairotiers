@@ -9,7 +9,6 @@ import {
   ArrowUpRightIcon,
   ChevronRightIcon,
   CloseIcon,
-  LogoMark,
   MenuIcon,
   NavIcon,
 } from "./CodeIcons";
@@ -41,7 +40,11 @@ export default function Navbar({ search, setSearch }) {
             aria-label="KairoTiers home"
             className="group flex shrink-0 items-center gap-2.5"
           >
-            <LogoMark className="h-7 w-7 transition-transform duration-200 group-hover:scale-105" />
+            <img
+              src="/logo.png"
+              alt="KairoTiers logo"
+              className="h-7 w-7 object-contain transition-transform duration-200 group-hover:scale-105"
+            />
 
             <span className="text-[17px] font-semibold leading-none tracking-[-0.03em] text-white">
               Kairo<span className="text-[#E05252]">Tiers</span>
