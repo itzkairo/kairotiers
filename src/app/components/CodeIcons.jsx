@@ -36,6 +36,16 @@ export function NavIcon({ name, className = "h-4 w-4" }) {
     );
   }
 
+  if (name === "team") {
+    return (
+      <svg {...strokeProps} className={className}>
+        <path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" />
+        <path d="M2.5 20v-1.8A4.8 4.8 0 0 1 7.3 13h3.4a4.8 4.8 0 0 1 4.8 5.2V20" />
+        <path d="M16 4.3a3.5 3.5 0 0 1 0 6.4M17.8 13.3c2 .7 3.2 2.3 3.2 4.4V20" />
+      </svg>
+    );
+  }
+
   if (name === "discord") {
     return (
       <svg {...strokeProps} className={className}>

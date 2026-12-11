@@ -8,6 +8,14 @@ import {
   deleteHallPlayer,
 } from "../../../lib/hallOfFameService";
 import { PlusIcon, TrashIcon } from "../../components/CodeIcons";
+import TeamManagement from "./TeamManagement";
+import TierManagement from "./TierManagement";
+
+const ADMIN_TABS = [
+  { key: "hall", label: "Hall Of Fame" },
+  { key: "team", label: "Team Management" },
+  { key: "tiers", label: "Tier Management" },
+];
 
 export default function AdminPanel() {
   const [players, setPlayers] = useState([]);
@@ -18,6 +26,7 @@ export default function AdminPanel() {
   const [image, setImage] = useState("");
 
   const [loading, setLoading] = useState(false);
+  const [tab, setTab] = useState("hall");
 
   async function loadPlayers() {
     try {
@@ -29,7 +38,19 @@ export default function AdminPanel() {
   }
 
   useEffect(() => {
-    loadPlayers();
+    let cancelled = false;
+    (async () => {
+      await loadPlayers();
+      if (cancelled) return;
+      // Deep links (e.g. returning from Discord OAuth) use ?section=team|tiers.
+      const section = new URLSearchParams(window.location.search).get("section");
+      if (section === "team" || section === "tiers" || section === "hall") {
+        setTab(section);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   async function handleAdd() {
@@ -96,24 +117,76 @@ export default function AdminPanel() {
             </div>
 
             <h1 className="mt-4 text-[32px] font-bold leading-none tracking-[-0.045em] text-white sm:text-[40px]">
-              Hall Of Fame
+              {tab === "team"
+                ? "Team Management"
+                : tab === "tiers"
+                  ? "Tier Management"
+                  : "Hall Of Fame"}
             </h1>
 
             <p className="mt-2 text-[13px] text-[#8B8B94]">
-              Add and manage the players featured in the community archive.
+              {tab === "team"
+                ? "Add, edit and reorder the staff and testers shown on the public Team page."
+                : tab === "tiers"
+                  ? "Search a player and remove a single tier or wipe all their tiers. Profiles are kept intact."
+                  : "Add and manage the players featured in the community archive."}
             </p>
           </div>
 
           <div className="flex items-center gap-2">
             <p className="text-[13px] font-medium text-[#8B8B94]">
-              {players.length} {players.length === 1 ? "inductee" : "inductees"}
+              {tab === "hall"
+                ? `${players.length} ${players.length === 1 ? "inductee" : "inductees"}`
+                : "KairoTiers Admin"}
             </p>
           </div>
         </div>
 
+        {/* ================= TABS ================= */}
+        <div
+          role="tablist"
+          aria-label="Admin sections"
+          className="mt-5 flex flex-wrap gap-1 border-b border-line-soft"
+        >
+          {ADMIN_TABS.map((item) => {
+            const active = tab === item.key;
+            return (
+              <button
+                key={item.key}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => {
+                  setTab(item.key);
+                  const url = new URL(window.location.href);
+                  if (item.key === "hall") url.searchParams.delete("section");
+                  else url.searchParams.set("section", item.key);
+                  url.searchParams.delete("discord");
+                  url.searchParams.delete("discord_error");
+                  window.history.replaceState({}, "", url);
+                }}
+                className={`-mb-px border-b-2 px-3.5 py-3 text-[13px] font-medium transition-colors duration-200 sm:px-4 ${
+                  active
+                    ? "border-accent text-white"
+                    : "border-transparent text-[#8B8B94] hover:text-white"
+                }`}
+              >
+                {item.label}
+              </button>
+            );
+          })}
+        </div>
+
         {/* ================= CONTENT ================= */}
 
-        <div className="mt-6 grid items-start gap-5 xl:grid-cols-[380px_minmax(0,1fr)]">
+        {tab === "team" && <TeamManagement />}
+        {tab === "tiers" && <TierManagement />}
+
+        <div
+          className={`mt-6 grid items-start gap-5 xl:grid-cols-[380px_minmax(0,1fr)] ${
+            tab !== "hall" ? "hidden" : ""
+          }`}
+        >
           {/* ================= ADD PLAYER ================= */}
 
           <section className="overflow-hidden rounded-[12px] border border-line bg-surface">

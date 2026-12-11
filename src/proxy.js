@@ -1,6 +1,11 @@
 import { NextResponse } from "next/server";
 import crypto from "crypto";
 
+// NOTE: this file must live in src/ (not the project root) because the app
+// uses a src/ directory — a root-level proxy.js is silently ignored, which
+// previously left /admin/dashboard ungated. The matcher also covers
+// /admin/dashboard itself (`:path*` alone requires a sub-path).
+
 export function proxy(request) {
   const pathname = request.nextUrl.pathname;
 
@@ -33,5 +38,5 @@ export function proxy(request) {
 }
 
 export const config = {
-  matcher: ["/admin/dashboard/:path*"],
+  matcher: ["/admin/dashboard", "/admin/dashboard/:path*"],
 };

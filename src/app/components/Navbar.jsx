@@ -17,6 +17,7 @@ const navItems = [
   { href: "/", icon: "home", label: "Home" },
   { href: "/ranking", icon: "ranking", label: "Ranking" },
   { href: "/hall-of-fame", icon: "hall", label: "Hall Of Fame" },
+  { href: "/team", icon: "team", label: "Team" },
 ];
 
 export default function Navbar({ search, setSearch }) {
@@ -67,12 +68,13 @@ export default function Navbar({ search, setSearch }) {
                     items-center
                     gap-2
                     border-b-2
-                    px-3
+                    px-2.5
                     text-[14px]
                     font-medium
                     transition-colors
                     duration-200
-                    lg:px-4
+                    lg:px-3
+                    xl:px-4
                     ${
                       active
                         ? "border-[#DC2626] text-white"
@@ -122,7 +124,7 @@ export default function Navbar({ search, setSearch }) {
               <NavIcon name="discord" className="h-[18px] w-[18px]" />
             </a>
 
-            <div className="w-[170px] lg:w-[220px]">
+            <div className="w-[150px] xl:w-[220px]">
               <SearchBar search={search} setSearch={setSearch} />
             </div>
           </div>
