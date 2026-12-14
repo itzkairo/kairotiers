@@ -55,7 +55,7 @@ export default function Navbar({ search, setSearch }) {
 
           {/* ================= DESKTOP NAV ================= */}
 
-          <div className="ml-4 hidden h-16 items-stretch md:flex">
+          <div className="ml-4 hidden h-16 items-stretch lg:flex">
             {navItems.map((item) => {
               const active = isActive(item.href);
 
@@ -155,7 +155,7 @@ export default function Navbar({ search, setSearch }) {
               hover:border-line-red
               hover:bg-surface-hover
               hover:text-white
-              md:hidden
+              lg:hidden
             "
           >
             {menuOpen ? (
@@ -172,7 +172,7 @@ export default function Navbar({ search, setSearch }) {
       {menuOpen && (
         <div
           id="mobile-navigation"
-          className="border-t border-line-soft bg-[#070707] md:hidden"
+          className="border-t border-line-soft bg-[#070707] lg:hidden"
         >
           <div className="mx-auto w-full max-w-[1320px] px-4 py-4 sm:px-6">
             <div className="grid gap-1">

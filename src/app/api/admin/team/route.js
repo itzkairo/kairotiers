@@ -25,14 +25,41 @@ function dbUnavailable() {
   );
 }
 
+// Only genuine "relation does not exist" signals count as a missing table.
+// Do NOT match on just /team_members/: that also matches RLS denials
+// ("new row violates row-level security policy for table \"team_members\""),
+// "permission denied for table team_members", and missing-COLUMN errors
+// ("Could not find the 'discord_url' column of 'team_members' ..."), which
+// previously caused existing tables to be misreported as not found.
 function tableMissing(error) {
+  if (!error) return false;
+  if (error.code === "42P01" || error.code === "PGRST205") return true;
+  const message = error.message || "";
   return (
-    error &&
-    (error.code === "42P01" ||
-      error.code === "PGRST205" ||
-      /team_members/.test(error.message || ""))
+    /could not find the table ['"]?public\.team_members['"]? in the schema cache/i.test(message) ||
+    /relation ["']?(?:public\.)?team_members["']? does not exist/i.test(message)
   );
 }
+
+// The table exists but Postgres refused the operation for this key:
+// 42501 (insufficient_privilege), an RLS policy violation, or a missing
+// table-level grant. With the anon/publishable fallback key this happens
+// on writes because the migration grants no anon write policies; the
+// service-role key bypasses RLS.
+function rlsDenied(error) {
+  if (!error) return false;
+  if (error.code === "42501") return true;
+  const message = error.message || "";
+  return (
+    /row-level security policy for table/i.test(message) ||
+    /permission denied for table/i.test(message)
+  );
+}
+
+const RLS_DENIED_MESSAGE =
+  "team_members exists, but the server key cannot read/write it (permission denied / RLS). " +
+  "Set SUPABASE_SERVICE_ROLE_KEY on the server (service role bypasses RLS), and make sure " +
+  "NEXT_PUBLIC_SUPABASE_URL points at the same Supabase project where the table was created.";
 
 function cleanText(value, max) {
   if (value == null) return null;
@@ -149,6 +176,14 @@ export async function GET(request) {
           "team_members table not found. Run supabase/migrations/20261211000000_team_and_audit.sql in the Supabase SQL editor.",
       });
     }
+    if (rlsDenied(error)) {
+      return NextResponse.json({
+        success: true,
+        members: [],
+        configured: false,
+        error: RLS_DENIED_MESSAGE,
+      });
+    }
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 
@@ -203,6 +238,12 @@ export async function POST(request) {
           error:
             "team_members table not found. Run supabase/migrations/20261211000000_team_and_audit.sql first.",
         },
+        { status: 503 }
+      );
+    }
+    if (rlsDenied(insertError)) {
+      return NextResponse.json(
+        { error: RLS_DENIED_MESSAGE },
         { status: 503 }
       );
     }
