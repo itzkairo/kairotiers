@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 
-import Navbar from "./components/Navbar";
-import { getPlayers } from "../lib/playerService";
+import Navbar from "../components/Navbar";
+import { getPlayers } from "../../lib/playerService";
 
 const services = [
   {
@@ -138,7 +138,7 @@ export default function HostingPage() {
                   initial={{ opacity: 0, y: 20, scale: 0.95 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="group rounded-[20px] border border-line bg-[[0.07,0.07,0.07]] overflow-hidden hover:border-red-500/20 transition-all duration-300"
+                  className="group rounded-[20px] border border-line bg-[#101010] overflow-hidden hover:border-[#DC2626] transition-all duration-300"
                 >
                   <div className="p-6 flex flex-col gap-4 flex-1">
                     <div className="w-12 h-12 rounded-[12px] bg-surface-elevated flex items-center justify-center mb-4">
@@ -241,7 +241,7 @@ export default function HostingPage() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: index * 0.08 }}
-                  className="flex flex-col items-center rounded-[16px] border border-line bg-[[0.07,0.07,0.07]] py-8 px-4 hover:border-[#DC2626]/20 transition-all duration-300"
+                  className="flex flex-col items-center rounded-[16px] border border-line bg-[#101010] py-8 px-4 hover:border-[#DC2626] transition-all duration-300"
                 >
                   <div className="w-14 h-14 rounded-[14px] bg-surface-elevated flex items-center justify-center mb-4 flex-shrink-0">
                     <span className="text-[24px]">{location.flag}</span>
