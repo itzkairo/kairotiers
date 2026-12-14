@@ -18,6 +18,7 @@ const navItems = [
   { href: "/ranking", icon: "ranking", label: "Ranking" },
   { href: "/hall-of-fame", icon: "hall", label: "Hall Of Fame" },
   { href: "/team", icon: "team", label: "Team" },
+  { href: "/hosting", icon: "hosting", label: "Hosting" },
 ];
 
 export default function Navbar({ search, setSearch }) {
