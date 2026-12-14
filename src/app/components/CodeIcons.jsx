@@ -49,13 +49,9 @@ export function NavIcon({ name, className = "h-4 w-4" }) {
   if (name === "hosting") {
     return (
       <svg {...strokeProps} className={className}>
-<<<<<<< HEAD
         <rect x="3.5" y="4" width="17" height="6.5" rx="2" />
         <rect x="3.5" y="13.5" width="17" height="6.5" rx="2" />
         <path d="M7 7.25h.01M7 16.75h.01M11 7.25h5.5M11 16.75h5.5" />
-=======
-        <path d="M2 3a1 1 0 011-1h14a1 1 0 011 1v16a1 1 0 01-1 1H3a1 1 0 01-1-1V3ZM5 6a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2v-6a2 2 0 00-2-2H5Zm10 5a2 2 0 01-2 2H7a2 2 0 01-2-2v-6a2 2 0 012-2h4a2 2 0 012 2z" />
->>>>>>> 90102760f19e2ce786467ba6114d44bd30d874d7
       </svg>
     );
   }
